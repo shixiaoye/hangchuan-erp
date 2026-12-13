@@ -1,0 +1,8 @@
+# 二进制镜像：本地交叉编译 linux/amd64（deploy/docker/bin/）后 COPY，测试机无需 Go 环境，秒级构建
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates tzdata
+ENV TZ=Asia/Shanghai
+WORKDIR /app
+COPY deploy/docker/bin/integration /app/server
+EXPOSE 8091
+ENTRYPOINT ["./server"]

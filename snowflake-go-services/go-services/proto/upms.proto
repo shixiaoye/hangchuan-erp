@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package erp.upms;
+
+option go_package = "github.com/snowflake/erp/proto/upms";
+
+// 用户权限管理服务
+service UPMSService {
+  // 获取用户信息
+  rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
+  // 获取用户列表
+  rpc GetUserList(GetUserListRequest) returns (GetUserListResponse);
+  // 获取角色列表
+  rpc GetRoleList(GetRoleListRequest) returns (GetRoleListResponse);
+  // 获取菜单/权限树
+  rpc GetMenuTree(GetMenuTreeRequest) returns (GetMenuTreeResponse);
+  // 修改密码
+  rpc UpdatePassword(UpdatePasswordRequest) returns (UpdatePasswordResponse);
+}
+
+message GetUserInfoRequest {
+  int64 user_id = 1;
+}
+
+message GetUserInfoResponse {
+  int32 code = 1;
+  string msg = 2;
+  UserInfo data = 3;
+}
+
+message UserInfo {
+  int64 user_id = 1;
+  string username = 2;
+  string nick_name = 3;
+  string avatar = 4;
+  string email = 5;
+  string phonenumber = 6;
+  int64 dept_id = 7;
+  Dept dept = 8;
+  repeated Role roles = 9;
+  repeated string permissions = 10;
+  repeated string role_keys = 11;
+}
+
+message Dept {
+  int64 dept_id = 1;
+  string dept_name = 2;
+  string leader = 3;
+  string phone = 4;
+}
+
+message Role {
+  int64 role_id = 1;
+  string role_name = 2;
+  string role_key = 3;
+  bool admin = 4;
+}
+
+message GetUserListRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string username = 3;
+  string status = 4;
+  int64 dept_id = 5;
+}
+
+message GetUserListResponse {
+  int32 code = 1;
+  string msg = 2;
+  int64 total = 3;
+  repeated UserInfo rows = 4;
+}
+
+message GetRoleListRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string role_name = 3;
+  string role_key = 4;
+  string status = 5;
+}
+
+message GetRoleListResponse {
+  int32 code = 1;
+  string msg = 2;
+  int64 total = 3;
+  repeated RoleInfo rows = 4;
+}
+
+message RoleInfo {
+  int64 role_id = 1;
+  string role_name = 2;
+  string role_key = 3;
+  string status = 4;
+  int64 create_time = 5;
+  string remark = 6;
+}
+
+message GetMenuTreeRequest {
+  int64 user_id = 1;
+}
+
+message MenuNode {
+  int64 id = 1;
+  string label = 2;
+  string path = 3;
+  string icon = 4;
+  string perm = 5;
+  int32 sort = 6;
+  repeated MenuNode children = 7;
+}
+
+message GetMenuTreeResponse {
+  int32 code = 1;
+  string msg = 2;
+  repeated MenuNode menus = 3;
+}
+
+message UpdatePasswordRequest {
+  int64 user_id = 1;
+  string old_password = 2;
+  string new_password = 3;
+}
+
+message UpdatePasswordResponse {
+  int32 code = 1;
+  string msg = 2;
+}

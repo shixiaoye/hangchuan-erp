@@ -1,0 +1,376 @@
+/* =============================================
+   SaaS 管理系统 - 全局样式
+   使用 Tailwind CSS v4 + CSS 自定义属性
+   从 modernize-v2 设计系统提取
+   ============================================= */
+
+@import "tailwindcss";
+
+/* ===== 设计令牌 - 从 modernize-v2 LightTheme.ts + _variables.scss 提取 ===== */
+@theme {
+  /* ---- 字体 ---- */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* ---- 主色 - BLUE_THEME ---- */
+  --color-primary: #5D87FF;
+  --color-primary-50: #ECF2FF;
+  --color-primary-100: #D9E4FF;
+  --color-primary-200: #B3C9FF;
+  --color-primary-300: #8DAEFF;
+  --color-primary-400: #5D87FF;
+  --color-primary-500: #5D87FF;
+  --color-primary-600: #4A6FDB;
+  --color-primary-700: #3A57B3;
+  --color-primary-800: #2A3F8A;
+  --color-primary-900: #1A2866;
+
+  /* ---- 辅助色 ---- */
+  --color-secondary: #49BEFF;
+  --color-secondary-50: #E8F7FF;
+  --color-success: #13DEB9;
+  --color-success-50: #E6FFFA;
+  --color-warning: #FFAE1F;
+  --color-warning-50: #FEF5E5;
+  --color-error: #FA896B;
+  --color-error-50: #FDEDE8;
+  --color-info: #539BFF;
+  --color-info-50: #EBF3FE;
+
+  /* ---- 语义色 ---- */
+  --color-text-primary: #2A3547;
+  --color-text-secondary: #5A6A85;
+  --color-border-color: #e5eaef;
+  --color-input-border: #DFE5EF;
+  --color-container-bg: #ffffff;
+  --color-hover-color: #f6f9fc;
+  --color-surface: #ffffff;
+  --color-background: #ffffff;
+
+  /* ---- 灰色阶 ---- */
+  --color-grey-100: #F2F6FA;
+  --color-grey-200: #EAEFF4;
+  --color-grey-300: #DFE5EF;
+  --color-grey-400: #7C8FAC;
+  --color-grey-500: #5A6A85;
+  --color-grey-600: #2A3547;
+
+  /* ---- 阴影 ---- */
+  --shadow-card: rgba(145 158 171 / 30%) 0px 0px 2px 0px, rgba(145 158 171 / 12%) 0px 12px 24px -4px;
+  --shadow-card-hover: rgba(145 158 171 / 40%) 0px 0px 4px 0px, rgba(145 158 171 / 16%) 0px 16px 32px -4px;
+  --shadow-elevation-9: rgb(0 0 0 / 5%) 0px 9px 17.5px;
+  --shadow-primary-glow: rgba(93, 135, 255, 0.30) 0px 12px 14px 0px;
+  --shadow-dropdown: rgba(145 158 171 / 24%) 0px 0px 2px 0px, rgba(145 158 171 / 24%) 0px 16px 32px -4px;
+  --shadow-sidebar: rgba(113 122 131 / 11%) 0px 7px 30px 0px;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 3.5px;
+  --radius-md: 7px;
+  --radius-lg: 14px;
+  --radius-xl: 42px;
+
+  /* ---- 排版 ---- */
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.75rem;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 2.25rem;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 2rem;
+  --text-h3--font-weight: 600;
+  --text-h4: 1.3125rem;
+  --text-h4--line-height: 1.6rem;
+  --text-h4--font-weight: 600;
+  --text-h5: 1.125rem;
+  --text-h5--line-height: 1.6rem;
+  --text-h5--font-weight: 600;
+  --text-h6: 1rem;
+  --text-h6--line-height: 1.2rem;
+  --text-h6--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 400;
+
+  /* ---- 宽度 ---- */
+  --width-sidebar: 270px;
+  --width-sidebar-collapsed: 65px;
+
+  /* ---- 动画 ---- */
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-in-right: slide-in-right 0.25s ease-out;
+  --animate-drift-a: drift-a 26s ease-in-out infinite alternate;
+  --animate-drift-b: drift-b 34s ease-in-out infinite alternate;
+  --animate-drift-c: drift-c 42s ease-in-out infinite alternate;
+  --animate-float-up: float-up 16s linear infinite;
+
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(4px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in-right {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0); }
+  }
+
+  /* 登录页背景光斑漂移 */
+  @keyframes drift-a {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(140px, 90px) scale(1.18); }
+  }
+
+  @keyframes drift-b {
+    0% { transform: translate(0, 0) scale(1.08); }
+    100% { transform: translate(-120px, 140px) scale(0.92); }
+  }
+
+  @keyframes drift-c {
+    0% { transform: translate(0, 0) scale(0.92); }
+    100% { transform: translate(100px, -120px) scale(1.12); }
+  }
+
+  /* 登录页背景微粒上升 */
+  @keyframes float-up {
+    0% { transform: translateY(0); opacity: 0; }
+    8% { opacity: 0.55; }
+    90% { opacity: 0.35; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+}
+
+/* ===== 主题切换: 6 套配色 ===== */
+[data-theme="aqua"] {
+  --color-primary: #0074BA;
+  --color-primary-50: #EFF9FF;
+  --color-secondary: #47D7BC;
+  --color-secondary-50: #EDFBF7;
+}
+[data-theme="purple"] {
+  --color-primary: #763EBD;
+  --color-primary-50: #F2ECF9;
+  --color-secondary: #95CFD5;
+  --color-secondary-50: #EDF8FA;
+}
+[data-theme="green"] {
+  --color-primary: #0A7EA4;
+  --color-primary-50: #F4F9FB;
+  --color-secondary: #CCDA4E;
+  --color-secondary-50: #FAFBEF;
+}
+[data-theme="cyan"] {
+  --color-primary: #01C0C8;
+  --color-primary-50: #EBF9FA;
+  --color-secondary: #FB9678;
+  --color-secondary-50: #FFF5F2;
+}
+[data-theme="orange"] {
+  --color-primary: #FA896B;
+  --color-primary-50: #FBF2EF;
+  --color-secondary: #0074BA;
+  --color-secondary-50: #EFF9FF;
+}
+
+/* ===== 基础重置 ===== */
+* { box-sizing: border-box; }
+html { overflow-y: auto; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 自定义组件样式 ===== */
+/* 卡片 - 从 modernize-v2 _VCard.scss 迁移 */
+.card {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+.card-hover:hover {
+  scale: 1.01;
+  transition: all 0.1s ease-in;
+}
+.card-bordered {
+  box-shadow: none !important;
+  border: 1px solid var(--color-border-color);
+}
+
+/* 页面包装器 - 从 modernize-v2 _container.scss 迁移 */
+.page-wrapper {
+  min-height: calc(100vh - 100px);
+  padding: 24px;
+}
+@media screen and (max-width: 767px) {
+  .page-wrapper { padding: 20px 10px; }
+}
+
+/* 表格行 - 从 modernize-v2 _VTable.scss 迁移 */
+.table-row-border td,
+.table-row-border th {
+  border-bottom: 1px solid var(--color-border-color);
+}
+
+/* 侧边栏滚动条 */
+.sidebar-scroll::-webkit-scrollbar { width: 4px; }
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-grey-200);
+  border-radius: 2px;
+}
+
+/* 工具类 */
+.text-body {
+  font-size: var(--text-body);
+  line-height: 1.5rem;
+}
+
+/* 隐藏浏览器原生密码显示/清除图标（Edge/Chrome），避免与自定义切换按钮重复 */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}
+
+/* 时间输入框：内部编辑区继承 text-body 字体/行高，保证与 DatePicker/Input 组件视觉一致 */
+input[type='time'] {
+  font: inherit;
+}
+input[type='time']::-webkit-datetime-edit,
+input[type='time']::-webkit-datetime-edit-fields-wrapper {
+  font: inherit;
+  line-height: inherit;
+}
+
+/* ===== 打印（发货单等单据打印）===== */
+/* 打印单据在屏幕上不占位，仅 window.print() 时输出 */
+.print-doc {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* 打印层已 Portal 到 body：其余节点直接不参与布局，避免 visibility:hidden 保留高度产生大量空白页 */
+  body > *:not(.print-doc) {
+    display: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-doc {
+    display: block !important;
+    width: 100%;
+    color: #000;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  /* 一张单据一个 .print-sheet，每张另起一页 */
+  .print-doc .print-sheet + .print-sheet {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-doc h1 {
+    margin: 0 0 4mm;
+    text-align: center;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 6px;
+  }
+  .print-doc .print-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2mm;
+    font-size: 9.5pt;
+  }
+  .print-doc table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .print-doc th,
+  .print-doc td {
+    padding: 1.2mm 1.6mm;
+    border: 0.4mm solid #000;
+    vertical-align: middle;
+    word-break: break-all;
+  }
+  /* 单据表头：两列信息块 */
+  .print-doc table.info th {
+    width: 18%;
+    text-align: left;
+    font-weight: 600;
+    background: #f2f2f2;
+  }
+  .print-doc table.info td {
+    width: 32%;
+  }
+  /* 明细表：跨页时表头重复，行不跨页断开 */
+  .print-doc table.detail thead {
+    display: table-header-group;
+  }
+  .print-doc table.detail th {
+    text-align: center;
+    font-size: 9pt;
+    font-weight: 600;
+    background: #f2f2f2;
+  }
+  .print-doc table.detail td {
+    font-size: 9pt;
+  }
+  .print-doc table.detail tr {
+    page-break-inside: avoid;
+  }
+  .print-doc table.detail tfoot td {
+    font-weight: 700;
+    background: #f2f2f2;
+  }
+  .print-doc .print-section-title {
+    margin: 4mm 0 1.5mm;
+    font-weight: 600;
+  }
+  .print-doc .print-remark {
+    margin-top: 3mm;
+    font-size: 9.5pt;
+  }
+  /* 签字栏：文字不换行，下划线自动撑满剩余宽度，避免换行错位 */
+  .print-doc .print-sign {
+    display: flex;
+    justify-content: space-between;
+    gap: 10mm;
+    margin-top: 14mm;
+    font-size: 10pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-doc .print-sign > div {
+    flex: 1 1 0;
+    display: flex;
+    align-items: flex-end;
+    white-space: nowrap;
+  }
+  .print-doc .print-sign .line {
+    flex: 1 1 auto;
+    min-width: 18mm;
+    height: 6mm;
+    margin-left: 2mm;
+    border-bottom: 0.3mm solid #000;
+  }
+}

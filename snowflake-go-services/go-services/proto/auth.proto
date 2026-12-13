@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package erp.auth;
+
+option go_package = "github.com/snowflake/erp/proto/auth";
+
+// 认证服务
+service AuthService {
+  // 登录
+  rpc Login(LoginRequest) returns (LoginResponse);
+  // 登出
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  // 刷新令牌
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  // 验证令牌
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+  // 获取验证码
+  rpc GetCaptcha(GetCaptchaRequest) returns (GetCaptchaResponse);
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+  string code = 3;
+  string uuid = 4;
+}
+
+message LoginResponse {
+  int32 code = 1;
+  string msg = 2;
+  string token = 3;
+  int64 expires_in = 4;
+}
+
+message LogoutRequest {
+  string token = 1;
+}
+
+message LogoutResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+  int32 code = 1;
+  string msg = 2;
+  string token = 3;
+  int64 expires_in = 4;
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  int32 code = 1;
+  string msg = 2;
+  bool valid = 3;
+  int64 user_id = 4;
+  string username = 5;
+  string nick_name = 6;
+  int64 dept_id = 7;
+  repeated string role_keys = 8;
+  repeated string permissions = 9;
+}
+
+message GetCaptchaRequest {}
+
+message GetCaptchaResponse {
+  int32 code = 1;
+  string msg = 2;
+  string uuid = 3;
+  string img = 4;
+}

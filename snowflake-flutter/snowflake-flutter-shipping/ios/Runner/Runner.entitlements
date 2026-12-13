@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 极光推送（JPush）：APNs 推送能力
+	     development = 开发证书（未上架）；上线前需切换为 production -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

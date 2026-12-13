@@ -1,0 +1,48 @@
+name: supplier_app
+description: Snowflake ERP - Supplier End APP (Flutter)
+publish_to: 'none'
+version: 1.0.2+3
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Network
+  dio: ^5.4.0
+  # Router
+  go_router: ^14.0.0
+  # Local Storage
+  shared_preferences: ^2.2.2
+  # URL Launcher (版本升级 iOS 跳转)
+  url_launcher: ^6.2.2
+
+  # 版本升级检测
+  package_info_plus: ^8.3.1
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
+  open_file: ^3.5.11
+  # 极光推送
+  jpush_flutter: ^3.5.4
+  # 状态管理（系统消息未读角标）
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+  min_sdk_android: 21

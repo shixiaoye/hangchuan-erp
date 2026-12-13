@@ -1,0 +1,163 @@
+syntax = "proto3";
+
+package erp.production;
+
+option go_package = "github.com/snowflake/erp/proto/production";
+
+// 生产管理服务
+service ProductionService {
+  // 生产订单 CRUD
+  rpc GetProductionOrderList(GetProductionOrderListRequest) returns (GetProductionOrderListResponse);
+  rpc GetProductionOrderDetail(GetProductionOrderDetailRequest) returns (GetProductionOrderDetailResponse);
+  rpc CreateProductionOrder(CreateProductionOrderRequest) returns (CreateProductionOrderResponse);
+  rpc UpdateProductionOrder(UpdateProductionOrderRequest) returns (UpdateProductionOrderResponse);
+  rpc DeleteProductionOrder(DeleteProductionOrderRequest) returns (DeleteProductionOrderResponse);
+
+  // 生产操作
+  rpc StartProduction(StartProductionRequest) returns (StartProductionResponse);
+  rpc CompleteProduction(CompleteProductionRequest) returns (CompleteProductionResponse);
+  rpc CancelProductionOrder(CancelProductionOrderRequest) returns (CancelProductionOrderResponse);
+  rpc UpdateProductionProgress(UpdateProductionProgressRequest) returns (UpdateProductionProgressResponse);
+
+  // 统计
+  rpc GetProductionStatistics(GetProductionStatisticsRequest) returns (GetProductionStatisticsResponse);
+}
+
+message ProductionOrder {
+  int64 id = 1;
+  string order_no = 2;
+  int64 product_id = 3;
+  string product_name = 4;
+  int32 product_quantity = 5;
+  int32 completed_quantity = 6;
+  int32 status = 7; // 0=待生产,1=待审核,2=待生产,3=已审核,4=生产中,5=已完成,9=已取消
+  int64 contract_id = 8;
+  string contract_no = 9;
+  int64 manager_id = 10;
+  string manager_name = 11;
+  int64 bom_id = 12;
+  string remark = 13;
+  string create_time = 14;
+  string update_time = 15;
+}
+
+message GetProductionOrderListRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string status = 3;
+  string keyword = 4;
+  int64 user_id = 5;
+}
+
+message GetProductionOrderListResponse {
+  int32 code = 1;
+  string msg = 2;
+  int64 total = 3;
+  repeated ProductionOrder rows = 4;
+}
+
+message GetProductionOrderDetailRequest {
+  int64 id = 1;
+}
+
+message GetProductionOrderDetailResponse {
+  int32 code = 1;
+  string msg = 2;
+  ProductionOrder data = 3;
+}
+
+message CreateProductionOrderRequest {
+  string order_no = 1;
+  int64 product_id = 2;
+  string product_name = 3;
+  int32 product_quantity = 4;
+  int64 contract_id = 5;
+  string contract_no = 6;
+  int64 manager_id = 7;
+  string manager_name = 8;
+  int64 bom_id = 9;
+  string remark = 10;
+}
+
+message CreateProductionOrderResponse {
+  int32 code = 1;
+  string msg = 2;
+  int64 id = 3;
+}
+
+message UpdateProductionOrderRequest {
+  int64 id = 1;
+  string order_no = 2;
+  int32 product_quantity = 3;
+  string remark = 4;
+}
+
+message UpdateProductionOrderResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message DeleteProductionOrderRequest {
+  int64 id = 1;
+}
+
+message DeleteProductionOrderResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message StartProductionRequest {
+  int64 id = 1;
+  int64 user_id = 2;
+}
+
+message StartProductionResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message CompleteProductionRequest {
+  int64 id = 1;
+  int64 user_id = 2;
+}
+
+message CompleteProductionResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message CancelProductionOrderRequest {
+  int64 id = 1;
+  string reason = 2;
+  int64 user_id = 3;
+}
+
+message CancelProductionOrderResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message UpdateProductionProgressRequest {
+  int64 id = 1;
+  int32 completed_quantity = 2;
+  int64 user_id = 3;
+}
+
+message UpdateProductionProgressResponse {
+  int32 code = 1;
+  string msg = 2;
+}
+
+message GetProductionStatisticsRequest {
+  int64 user_id = 1;
+}
+
+message GetProductionStatisticsResponse {
+  int32 code = 1;
+  string msg = 2;
+  int32 total = 3;
+  int32 pending_production_count = 4;
+  int32 in_progress_count = 5;
+  int32 completed_count = 6;
+  int32 cancelled_count = 7;
+}

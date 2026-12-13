@@ -1,0 +1,17 @@
+Snowflake ERP
+Copyright 2025-2026 Snowflake ERP contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+Third-party attributions
+------------------------
+- RuoYi (https://gitee.com/y_project/RuoYi): portions of the permission model,
+  menu structure and database schema are derived from RuoYi, licensed under MIT.
+- Next.js, React, Tailwind CSS, Zustand, Gin, GORM and other dependencies retain
+  their respective licenses; see each package's license file.
+
+Trademarks
+----------
+The Apache License does not grant permission to use the trade names, trademarks,
+service marks, or product names of the Licensor. Names such as "雪星", "桁川",
+"Hangchuan" and associated logos remain the property of their respective owners.

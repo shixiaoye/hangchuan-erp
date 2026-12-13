@@ -1,0 +1,50 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+dist/
+build/
+.dart_tool/
+.packages
+.pub-cache/
+coverage/
+*.tsbuildinfo
+
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# 证书与私钥
+*.p12
+*.p8
+*.pem
+*.key
+*.jks
+*.keystore
+*.mobileprovision
+*.cer
+
+# 本地配置与凭证
+.env
+.env.local
+.env.dev
+.env.*.local
+local.properties
+
+# 数据与文档产物
+*.sql.gz
+*.dump
+*.docx
+manual/

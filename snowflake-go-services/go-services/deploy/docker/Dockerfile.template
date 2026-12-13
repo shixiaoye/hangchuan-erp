@@ -1,0 +1,9 @@
+# 二进制镜像模板：本地交叉编译 linux/amd64（deploy/docker/bin/{SERVICE}）后 COPY
+# 使用：复制为 Dockerfile.{SERVICE}，替换 {SERVICE} 与 EXPOSE 端口
+FROM alpine:latest
+RUN apk add --no-cache ca-certificates tzdata
+ENV TZ=Asia/Shanghai
+WORKDIR /app
+COPY deploy/docker/bin/{SERVICE} /app/server
+EXPOSE {PORT}
+ENTRYPOINT ["./server"]
