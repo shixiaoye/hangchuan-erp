@@ -172,6 +172,19 @@ sql/seed/                         演示租户与管理员
 
 服务范围与合作方式详见 [COMMERCIAL.md](COMMERCIAL.md)。
 
+## 赞助支持
+
+如果这个项目对你有帮助，欢迎赞助支持后续维护。赞助完全自愿，不影响开源版使用。
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/images/donate/wechat.png"><img src="docs/images/donate/wechat.png" width="220" alt="微信"></a><br><sub>微信</sub></td>
+    <td align="center"><a href="docs/images/donate/alipay.png"><img src="docs/images/donate/alipay.png" width="220" alt="支付宝"></a><br><sub>支付宝</sub></td>
+  </tr>
+</table>
+
+说明见 [SPONSOR.md](SPONSOR.md)。
+
 ## 参与贡献
 
 请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
