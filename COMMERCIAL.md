@@ -1,6 +1,6 @@
 # 商业支持与合作
 
-Snowflake ERP（雪星 ERP）以 [Apache License 2.0](LICENSE) 开源，开源版可以免费用于商业用途，无需另行购买授权。
+桁川 ERP（Hangchuan ERP）以 [Apache License 2.0](LICENSE) 开源，开源版可以免费用于商业用途，无需另行购买授权。
 
 如果团队希望更快落地、做行业定制或获得长期保障，可以联系作者了解可选的商业服务。
 

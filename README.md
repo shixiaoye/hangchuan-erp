@@ -1,4 +1,4 @@
-# Snowflake ERP（雪星 ERP）
+# 桁川 ERP（Hangchuan ERP）
 
 面向钢结构制造与供应链场景的开源 ERP，包含 PC 管理端、Go 微服务后端，以及 7 个独立的 Flutter App（经营、管理、生产、采购、仓库、供应商、发货），详见 [APPS.md](APPS.md)。
 
@@ -167,4 +167,4 @@ sql/seed/                         演示租户与管理员
 
 ## 许可证
 
-[Apache License 2.0](LICENSE)。Copyright 2025-2026 Snowflake ERP contributors.
+[Apache License 2.0](LICENSE)。Copyright 2025-2026 Hangchuan ERP contributors.
