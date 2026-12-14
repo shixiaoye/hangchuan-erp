@@ -6,6 +6,17 @@
 
 需要私有化部署、行业定制或技术支持，可查看 [商业支持与合作](COMMERCIAL.md)。
 
+## 界面预览
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/images/screenshots/pc/pc-01-dashboard.png" alt="PC 管理端工作台" width="100%"><br><sub>PC 管理端 · 工作台</sub></td>
+    <td width="38%"><img src="docs/images/screenshots/app/app-business-home.png" alt="经营端 App 工作台" width="220"><br><sub>经营端 App · 工作台</sub></td>
+  </tr>
+</table>
+
+更多 PC 与移动端截图见 [SCREENSHOTS.md](SCREENSHOTS.md)。
+
 ## 技术栈
 
 | 模块 | 技术 | 目录 |
